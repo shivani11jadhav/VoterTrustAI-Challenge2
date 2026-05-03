@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock & Alarm</title>
+  <meta name="description" content="A premium digital clock with alarm functionality featuring sound and visual alerts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">⏰</div>
+      <h1 class="header-title">ChronoAlert</h1>
+      <p class="header-sub">Digital Clock & Alarm</p>
+    </header>
+
+    <!-- Clock Card -->
+    <div class="card clock-card">
+      <div class="date-display" id="dateDisplay">Loading...</div>
+
+      <div class="clock-display">
+        <span class="clock-digits" id="clockHours">00</span>
+        <span class="clock-sep" id="clockSep">:</span>
+        <span class="clock-digits" id="clockMinutes">00</span>
+        <span class="clock-sep">:</span>
+        <span class="clock-digits clock-seconds" id="clockSeconds">00</span>
+        <span class="ampm" id="clockAmPm">AM</span>
+      </div>
+
+      <div class="timezone" id="timezoneDisplay">UTC</div>
+
+      <!-- Alarm Badge -->
+      <div class="alarm-badge" id="alarmBadge">
+        <span class="badge-dot"></span>
+        <span id="badgeText">No alarm set</span>
+      </div>
+    </div>
+
+    <!-- Alarm Card -->
+    <div class="card alarm-card">
+      <h2 class="section-title">
+        <span class="section-icon">🔔</span> Set Alarm
+      </h2>
+
+      <div class="alarm-inputs">
+        <div class="input-group">
+          <label class="input-label" for="alarmHour">Hour</label>
+          <input class="time-input" type="number" id="alarmHour" min="1" max="12" value="07" placeholder="HH" />
+        </div>
+        <div class="colon-sep">:</div>
+        <div class="input-group">
+          <label class="input-label" for="alarmMinute">Minute</label>
+          <input class="time-input" type="number" id="alarmMinute" min="0" max="59" value="00" placeholder="MM" />
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="alarmAmPm">Period</label>
+          <select class="time-input ampm-select" id="alarmAmPm">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="alarm-label-group">
+        <label class="input-label" for="alarmLabel">Alarm Label (optional)</label>
+        <input class="label-input" type="text" id="alarmLabel" placeholder="e.g. Wake up, Meeting..." maxlength="40" />
+      </div>
+
+      <div class="alarm-actions">
+        <button class="btn btn-set" id="setAlarmBtn" onclick="setAlarm()">
+          <span>Set Alarm</span>
+          <span class="btn-icon">✓</span>
+        </button>
+        <button class="btn btn-clear" id="clearAlarmBtn" onclick="clearAlarm()" disabled>
+          <span>Clear</span>
+          <span class="btn-icon">✕</span>
+        </button>
+      </div>
+
+      <!-- Active Alarms List -->
+      <div class="alarms-list" id="alarmsList"></div>
+    </div>
+
+    <!-- Alert Overlay -->
+    <div class="alert-overlay" id="alertOverlay">
+      <div class="alert-box">
+        <div class="alert-ring">🔔</div>
+        <h2 class="alert-title">⏰ ALARM!</h2>
+        <p class="alert-label" id="alertLabel">Wake up!</p>
+        <p class="alert-time" id="alertTime">07:00 AM</p>
+        <button class="btn btn-dismiss" onclick="dismissAlarm()">Dismiss Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+/* ═══════════════════════════════════════════════════════════
+   MYTHS vs FACTS  –  myths-facts.css
+   Scoped styles that layer on top of the VoterTrust AI
+   design-system tokens in styles.css.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Extra tokens (extend without overriding root) ────────── */
+:root {
+    --myth-red:        #ef4444;
+    --myth-red-light:  rgba(239, 68, 68, 0.12);
+    --myth-red-border: rgba(239, 68, 68, 0.25);
+
+    --fact-green:        #22c55e;
+    --fact-green-light:  rgba(34, 197, 94, 0.12);
+    --fact-green-border: rgba(34, 197, 94, 0.25);
+
+    --card-radius: 20px;
+    --grid-gap: 1.75rem;
+}
+
+/* ── Section scaffold ─────────────────────────────────────── */
+.mvf-section {
+    position: relative;
+    padding: calc(var(--header-height) + 80px) 0 120px;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg-dark);
+}
+
+/* Decorative blobs */
+.mvf-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mvf-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.18;
+    animation: blobFloat 8s ease-in-out infinite alternate;
+}
+
+.mvf-blob--indigo {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-indigo);
+    top: -150px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+.mvf-blob--amber {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-amber);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -4s;
+}
+
+@keyframes blobFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.05); }
+}
+
+/* Keep content above blobs */
+.mvf-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Section header ───────────────────────────────────────── */
+.mvf-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.mvf-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-indigo);
+    background: var(--accent-indigo-light);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.mvf-header h1 {
+    font-size: clamp(2.4rem, 5vw + 0.5rem, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.mvf-vs {
+    font-size: clamp(1.4rem, 3vw, 2.5rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    padding: 0 0.2rem;
+}
+
+.mvf-subtitle {
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+}
+
+/* ── Search + Filter controls ─────────────────────────────── */
+.mvf-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mvf-search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+}
+
+.mvf-search-icon {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 0.9rem;
+    transition: color var(--transition-fast);
+}
+
+.mvf-search {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.85rem 1.2rem 0.85rem 2.9rem;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: all var(--transition-normal);
+    backdrop-filter: blur(10px);
+}
+
+.mvf-search::placeholder { color: var(--text-muted); }
+
+.mvf-search:focus {
+    border-color: var(--accent-indigo);
+    background: rgba(30, 41, 59, 0.9);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.mvf-search:focus + .mvf-search-icon,
+.mvf-search-wrap:focus-within .mvf-search-icon {
+    color: var(--accent-indigo);
+}
+
+.mvf-filter-wrap {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mvf-filter-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.mvf-filter-btn:hover {
+    border-color: var(--accent-indigo);
+    color: var(--text-primary);
+}
+
+.mvf-filter-btn.active {
+    background: var(--accent-indigo);
+    border-color: var(--accent-indigo);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.35);
+}
+
+/* ── Cards grid ───────────────────────────────────────────── */
+.mvf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--grid-gap);
+}
+
+/* ── Individual card ──────────────────────────────────────── */
+.mvf-card {
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    position: relative;
+
+    /* Entrance animation */
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.mvf-card.mvf-card--visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.mvf-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* Shine sweep on hover */
+.mvf-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.04) 0%,
+        rgba(255,255,255,0) 60%
+    );
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+}
+
+.mvf-card:hover::before { opacity: 1; }
+
+/* Card accent stripe (top border flash on hover) */
+.mvf-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--myth-red), var(--fact-green));
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.mvf-card:hover::after { opacity: 1; }
+
+/* ── Card inner sections ──────────────────────────────────── */
+.mvf-card-myth,
+.mvf-card-fact {
+    padding: 1.5rem 1.75rem;
+    flex: 1;
+    position: relative;
+}
+
+.mvf-card-myth {
+    border-bottom: 1px solid var(--border-color);
+    background: var(--myth-red-light);
+}
+
+.mvf-card-fact {
+    background: var(--fact-green-light);
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.mvf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.mvf-badge--myth {
+    background: var(--myth-red-light);
+    color: var(--myth-red);
+    border: 1px solid var(--myth-red-border);
+}
+
+.mvf-badge--fact {
+    background: var(--fact-green-light);
+    color: var(--fact-green);
+    border: 1px solid var(--fact-green-border);
+}
+
+.mvf-badge i { font-size: 0.8em; }
+
+/* ── Card text ────────────────────────────────────────────── */
+.mvf-card-myth h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.mvf-card-fact p {
+    font-size: 0.97rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── Card footer (tag + speak button) ────────────────────── */
+.mvf-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.75rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.3);
+}
+
+.mvf-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.mvf-speak-btn {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: var(--accent-indigo);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.mvf-speak-btn:hover,
+.mvf-speak-btn.speaking {
+    background: var(--accent-indigo);
+    color: #fff;
+    transform: scale(1.12);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.mvf-speak-btn.speaking i {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+}
+
+/* ── Progress + Empty state ───────────────────────────────── */
+.mvf-progress {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    min-height: 1.5em;
+}
+
+.mvf-empty {
+    text-align: center;
+    padding: 5rem 1rem;
+    color: var(--text-muted);
+}
+
+.mvf-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    color: var(--accent-indigo);
+    opacity: 0.4;
+}
+
+.mvf-empty p {
+    font-size: 1.1rem;
+}
+
+/* ── Staggered entrance delays ────────────────────────────── */
+.mvf-card:nth-child(1)  { transition-delay: 0.05s; }
+.mvf-card:nth-child(2)  { transition-delay: 0.10s; }
+.mvf-card:nth-child(3)  { transition-delay: 0.15s; }
+.mvf-card:nth-child(4)  { transition-delay: 0.20s; }
+.mvf-card:nth-child(5)  { transition-delay: 0.25s; }
+.mvf-card:nth-child(6)  { transition-delay: 0.30s; }
+.mvf-card:nth-child(7)  { transition-delay: 0.35s; }
+.mvf-card:nth-child(8)  { transition-delay: 0.40s; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .mvf-section {
+        padding-top: calc(var(--header-height) + 40px);
+    }
+
+    .mvf-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .mvf-card-myth,
+    .mvf-card-fact {
+        padding: 1.25rem;
+    }
+
+    .mvf-card-footer {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .mvf-filter-wrap {
+        gap: 0.4rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .mvf-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ── Reduced-motion safety ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .mvf-blob,
+    .mvf-card,
+    .mvf-speak-btn.speaking i {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .mvf-card {
+        opacity: 1;
+        transform: none;
+    }
+}

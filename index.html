@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoterTrust AI - Election Awareness</title>
+    <meta name="description" content="VoterTrust AI empowers voters with transparent and accurate election information.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Speaker Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK will be imported in script.js as module -->
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text"><span data-translate="app-title">VoterTrust AI</span></span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="myths-facts.html" class="nav-link">Myths vs Facts</a>
+            </nav>
+            <div class="controls">
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btn-en">English</button>
+                    <button class="lang-btn" id="btn-hi">हिन्दी</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero speak-container">
+            <div class="hero-bg"></div>
+            <div class="container hero-content">
+                <button class="btn-speak" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                <span class="badge" data-translate="hero-badge">Election 2026</span>
+                <h1 class="hero-title"><span data-translate="hero-title-1">Empowering Voters with</span> <span class="gradient-text" data-translate="hero-title-2">Trust & Transparency</span></h1>
+                <p class="hero-subtitle" data-translate="hero-subtitle">Your AI-powered companion for accurate, unbiased, and real-time election awareness. Make your voice count.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" data-translate="btn-start">Get Started</button>
+                    <button class="btn btn-secondary" data-translate="btn-learn">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Timeline Section -->
+        <section class="timeline-section">
+            <div class="container">
+                <div class="section-header speak-container">
+                    <button class="btn-speak" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                    <h2><span data-translate="section-timeline">Election</span> <span class="highlight-amber" data-translate="section-timeline-hl">Timeline</span></h2>
+                    <p data-translate="section-timeline-sub">Stay informed about the upcoming electoral milestones.</p>
+                </div>
+                
+                <div class="timeline">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item speak-container">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <button class="btn-speak btn-speak-sm" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                            <span class="timeline-date" data-translate="phase-1-date">Phase 1 • April 15, 2026</span>
+                            <h3 data-translate="phase-1-title">Voter Registration Deadline</h3>
+                            <p data-translate="phase-1-desc">Last day to register to vote or update your existing registration details. Ensure your name is on the electoral roll.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item speak-container">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <button class="btn-speak btn-speak-sm" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                            <span class="timeline-date" data-translate="phase-2-date">Phase 2 • May 1, 2026</span>
+                            <h3 data-translate="phase-2-title">Manifesto Analysis Release</h3>
+                            <p data-translate="phase-2-desc">VoterTrust AI publishes comprehensive, unbiased analysis of all major party manifestos.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item speak-container">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <button class="btn-speak btn-speak-sm" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                            <span class="timeline-date" data-translate="phase-3-date">Phase 3 • May 20, 2026</span>
+                            <h3 data-translate="phase-3-title">Election Day</h3>
+                            <p data-translate="phase-3-desc">Cast your vote at your designated polling station. Don't forget to carry your valid ID.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item speak-container">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <button class="btn-speak btn-speak-sm" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                            <span class="timeline-date" data-translate="phase-4-date">Phase 4 • May 25, 2026</span>
+                            <h3 data-translate="phase-4-title">Results Declaration</h3>
+                            <p data-translate="phase-4-desc">Live, AI-verified tracking of election results as they are officially announced.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Awareness: Myths vs Facts Section -->
+        <section class="security-section">
+            <div class="container">
+                <div class="section-header speak-container">
+                    <button class="btn-speak" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+                    <h2><span data-translate="section-security">Security</span> <span class="highlight-amber" data-translate="section-security-hl">Awareness</span></h2>
+                    <p data-translate="section-security-sub">Know the truth. Debunking common election myths with facts.</p>
+                    <a href="myths-facts.html" class="btn btn-primary" style="margin-top:1rem; display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none;">
+                        <i class="fas fa-arrow-right"></i>
+                        <span data-translate="btn-view-myths">View All Myths &amp; Facts</span>
+                    </a>
+                </div>
+                
+                <div id="myths-facts-container" class="myths-container">
+                    <!-- Loading State -->
+                    <div class="loading-state" id="myths-loader">
+                        <div class="spinner"></div>
+                        <p data-translate="loading-data">Loading election data...</p>
+                    </div>
+                    
+                    <!-- Dynamic content will be injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer speak-container">
+        <div class="container">
+            <button class="btn-speak btn-speak-sm" aria-label="Read out text" title="Read text"><i class="fas fa-volume-up"></i></button>
+            <p data-translate="footer-text">&copy; 2026 VoterTrust AI. Empowering Democracy.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
